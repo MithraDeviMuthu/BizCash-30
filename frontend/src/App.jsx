@@ -11,7 +11,6 @@ const RANGE_OPTIONS = [
 ];
 
 const NAV = [
-<<<<<<< HEAD
   { id: "dashboard", label: "Overview", icon: "dashboard" },
   { id: "forecast", label: "Forecast", icon: "forecast" },
   { id: "invoices", label: "Invoices", icon: "invoices" },
@@ -19,17 +18,6 @@ const NAV = [
   { id: "customers", label: "Collections", icon: "customers" },
   { id: "reports", label: "Insights", icon: "reports" },
   { id: "settings", label: "Settings", icon: "settings" },
-=======
-  { id: "dashboard", label: "Dashboard", icon: "dashboard", hint: "Overview" },
-  { id: "cashflow", label: "Cash Flow", icon: "cashflow", hint: "In & out" },
-  { id: "transactions", label: "Transactions", icon: "transactions", hint: "Recent activity" },
-  { id: "invoices", label: "Invoices", icon: "invoices", hint: "Receivables" },
-  { id: "bills", label: "Bills & Expenses", icon: "bills", hint: "Payables" },
-  { id: "forecast", label: "Forecasting", icon: "forecast", hint: "30-day outlook" },
-  { id: "customers", label: "Customer Payments", icon: "customers", hint: "Collections" },
-  { id: "reports", label: "Reports", icon: "reports", hint: "Performance" },
-  { id: "settings", label: "Settings", icon: "settings", hint: "Data & account" },
->>>>>>> 0e34c904cbe9ff8664774deb1b20eb0e1c9be49a
 ];
 
 const dateKey = (date) =>
@@ -175,13 +163,10 @@ function Icon({ name, size = 19 }) {
     wallet: "M4 6h15a2 2 0 0 1 2 2v11H5a2 2 0 0 1-2-2V6a3 3 0 0 1 3-3h13M16 12h5",
     searchCheck: "M11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14zM16 16l4 4",
     calendar: "M4 5h16v16H4zM8 3v4M16 3v4M4 10h16",
-<<<<<<< HEAD
     trendUp: "M3 17l6-6 4 4 8-9M15 6h6v6",
     trendDown: "M3 7l6 6 4-4 8 9M15 18h6v-6",
     moon: "M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13z",
     sun: "M12 3v2M12 19v2M5.64 5.64l1.42 1.42m9.88 9.88 1.42 1.42M3 12h2m14 0h2M5.64 18.36l1.42-1.42m9.88-9.88 1.42-1.42M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0z",
-=======
->>>>>>> 0e34c904cbe9ff8664774deb1b20eb0e1c9be49a
   };
 
   return (
@@ -217,25 +202,18 @@ const dividerAt = (x) => ({ type: "line", xref: "x", x0: x, x1: x, yref: "paper"
 function PlotlyChart({ data, layout = {}, height = 280 }) {
   const ref = useRef(null);
   useEffect(() => {
-<<<<<<< HEAD
     const dark = document.documentElement.dataset.theme === "dark";
     const axisColor = dark ? "#9aa9bd" : "#667085";
     const gridColor = dark ? "#2a394d" : "#eef0f3";
-=======
->>>>>>> 0e34c904cbe9ff8664774deb1b20eb0e1c9be49a
     Plotly.react(
       ref.current,
       data,
       {
-<<<<<<< HEAD
         ...layout,
-=======
->>>>>>> 0e34c904cbe9ff8664774deb1b20eb0e1c9be49a
         height,
         margin: { t: 10, r: 8, l: 50, b: layout.showlegend ? 55 : 30 },
         paper_bgcolor: "rgba(0,0,0,0)",
         plot_bgcolor: "rgba(0,0,0,0)",
-<<<<<<< HEAD
         font: { ...layout.font, family: layout.font?.family || "inherit", size: layout.font?.size || 11, color: axisColor },
         hovermode: "x unified",
         hoverlabel: {
@@ -249,12 +227,6 @@ function PlotlyChart({ data, layout = {}, height = 280 }) {
         xaxis: { ...layout.xaxis, tickfont: { ...layout.xaxis?.tickfont, color: axisColor }, gridcolor: layout.xaxis?.gridcolor || gridColor },
         yaxis: { ...layout.yaxis, tickfont: { ...layout.yaxis?.tickfont, color: axisColor }, gridcolor: layout.yaxis?.gridcolor || gridColor },
         legend: { ...layout.legend, font: { ...layout.legend?.font, color: axisColor } },
-=======
-        font: { family: "inherit", size: 11, color: "#667085" },
-        hovermode: "x unified",
-        showlegend: false,
-        ...layout,
->>>>>>> 0e34c904cbe9ff8664774deb1b20eb0e1c9be49a
       },
       { responsive: true, displayModeBar: false },
     );
@@ -268,15 +240,11 @@ function PlotlyChart({ data, layout = {}, height = 280 }) {
 
 function BalanceChart({ history, forecast }) {
   const past = history;
-<<<<<<< HEAD
   const dark = document.documentElement.dataset.theme === "dark";
-=======
->>>>>>> 0e34c904cbe9ff8664774deb1b20eb0e1c9be49a
   const hover = (name) => `${name}: %{customdata}<extra></extra>`;
   const line = (name, x, y, style) => ({
     type: "scatter", mode: "lines", name, x, y, line: style, customdata: y.map(inr), hovertemplate: hover(name),
   });
-<<<<<<< HEAD
   const buffer = Number(forecast.buffer) || 50000;
   const data = [
     { type: "scatter", mode: "lines", x: forecast.dates, y: forecast.p90, line: { width: 0 }, hoverinfo: "skip", showlegend: false },
@@ -298,16 +266,6 @@ function BalanceChart({ history, forecast }) {
     ],
     annotations: [{ xref: "paper", x: 1, xanchor: "right", yref: "y", y: buffer, yshift: 8, text: `BUFFER ${inr(buffer)}`, showarrow: false, font: { size: 9, color: dark ? "#e7b655" : "#8a5700" } }],
   };
-=======
-  const data = [
-    { type: "scatter", mode: "lines", x: forecast.dates, y: forecast.p90, line: { width: 0 }, hoverinfo: "skip" },
-    { type: "scatter", mode: "lines", name: "Forecast range", x: forecast.dates, y: forecast.p10, line: { width: 0 }, fill: "tonexty", fillcolor: "rgba(99, 102, 241, 0.13)", hoverinfo: "skip" },
-    line("Reconstructed balance", past.map((row) => row.date), past.map((row) => row.balance), { color: "#344054", width: 2.5 }),
-    line("Expected balance", forecast.dates, forecast.p50, { color: "#3b82f6", width: 2.7 }),
-    line("Conservative case", forecast.dates, forecast.p10, { color: "#f59e0b", width: 1.8, dash: "dash" }),
-  ];
-  const layout = { xaxis: dateAxis, yaxis: moneyAxis, shapes: past.length ? [dividerAt(past[past.length - 1].date)] : [] };
->>>>>>> 0e34c904cbe9ff8664774deb1b20eb0e1c9be49a
 
   return (
     <div className="chart-canvas">
@@ -384,7 +342,6 @@ function CardHeader({ title, subtitle, action }) {
 
 function Kpis({ overview, forecast, summary, rangeLabel, dashboard = false }) {
   const predicted = forecast?.p50?.[forecast.p50.length - 1];
-<<<<<<< HEAD
   const projectedLow = Math.min(...(forecast?.p10?.length ? forecast.p10 : [predicted]));
   const balanceChange = Number(predicted) - Number(overview.available_cash);
   const watchRisk = !forecast.alert && Number(forecast.min_p50) < (Number(forecast.buffer) || 50000) * 1.15;
@@ -402,23 +359,6 @@ function Kpis({ overview, forecast, summary, rangeLabel, dashboard = false }) {
           textValue: true,
           trend: forecast.alert ? "down" : "neutral",
           trendLabel: forecast.alert ? "Action recommended" : watchRisk ? "Keep an eye on cash" : "Forecast looks steady",
-=======
-  const netCashFlow = summary.income - summary.expenses;
-  const items = dashboard
-    ? [
-        { label: "Total income", value: summary.income, note: rangeLabel, icon: "income", color: "blue" },
-        { label: "Total expenses", value: summary.expenses, note: rangeLabel, icon: "expense", color: "orange" },
-        { label: "Current cash balance", value: overview.available_cash, note: `As of ${fmtDate(overview.as_of)}`, icon: "wallet", color: Number(overview.available_cash) < 0 ? "negative" : "navy" },
-        { label: "Net cash flow", value: netCashFlow, note: rangeLabel, icon: "cashflow", color: netCashFlow < 0 ? "negative" : "green", signed: true },
-        { label: "30-day predicted balance", value: predicted, note: "Expected · day 30", icon: "forecast", color: Number(predicted) < 0 ? "negative" : "indigo" },
-        {
-          label: "Cash shortage risk",
-          value: forecast.alert ? "At risk" : "Low risk",
-          note: forecast.alert ? `Potential dip · ${fmtDate(forecast.alert.date)}` : "No buffer breach expected",
-          icon: "bell",
-          color: forecast.alert ? "risk" : "green",
-          textValue: true,
->>>>>>> 0e34c904cbe9ff8664774deb1b20eb0e1c9be49a
         },
       ]
     : [
@@ -444,10 +384,7 @@ function Kpis({ overview, forecast, summary, rangeLabel, dashboard = false }) {
                 : inr(item.value)}
           </strong>
           <small>{item.note}</small>
-<<<<<<< HEAD
           {item.trendLabel && <span className={`kpi-trend ${item.trend || "neutral"}`}>{item.trend !== "neutral" && <Icon name={item.trend === "up" ? "trendUp" : "trendDown"} size={13} />}{item.trendLabel}</span>}
-=======
->>>>>>> 0e34c904cbe9ff8664774deb1b20eb0e1c9be49a
         </article>
       ))}
     </section>
@@ -504,7 +441,6 @@ function BillsList({ rows }) {
   if (!rows.length) return <div className="empty-state">No upcoming bills match your search.</div>;
   return (
     <div className="bill-list">
-<<<<<<< HEAD
       {rows.map((row, index) => {
         const daysUntilDue = Math.ceil((new Date(`${row.due_date}T12:00:00`) - new Date()) / 86400000);
         const status = daysUntilDue < 0
@@ -521,15 +457,6 @@ function BillsList({ rows }) {
           </div>
         );
       })}
-=======
-      {rows.map((row, index) => (
-        <div className="bill-row" key={`${row.vendor}-${row.due_date}-${index}`}>
-          <span className="bill-icon"><Icon name="bills" size={17} /></span>
-          <div className="bill-details"><b>{row.vendor}</b><span>{row.type} · due {fmtDate(row.due_date)}</span></div>
-          <strong>{inr(row.amount)}</strong>
-        </div>
-      ))}
->>>>>>> 0e34c904cbe9ff8664774deb1b20eb0e1c9be49a
     </div>
   );
 }
@@ -700,12 +627,7 @@ function EmptySearch({ query }) {
 
 export default function App() {
   const [page, setPage] = useState("dashboard");
-<<<<<<< HEAD
   const [darkMode, setDarkMode] = useState(() => localStorage.getItem("bizcash-theme") === "dark");
-=======
-  const [collapsed, setCollapsed] = useState(false);
-  const [mobileMenu, setMobileMenu] = useState(false);
->>>>>>> 0e34c904cbe9ff8664774deb1b20eb0e1c9be49a
   const [search, setSearch] = useState("");
   const [range, setRange] = useState(30);
   const [extraDelay, setExtraDelay] = useState(0);
@@ -723,14 +645,11 @@ export default function App() {
   const searchRef = useRef(null);
 
   useEffect(() => {
-<<<<<<< HEAD
     document.documentElement.dataset.theme = darkMode ? "dark" : "light";
     localStorage.setItem("bizcash-theme", darkMode ? "dark" : "light");
   }, [darkMode]);
 
   useEffect(() => {
-=======
->>>>>>> 0e34c904cbe9ff8664774deb1b20eb0e1c9be49a
     function handleShortcut(event) {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
@@ -846,26 +765,13 @@ export default function App() {
 
   function navigate(nextPage) {
     setPage(nextPage);
-<<<<<<< HEAD
     setShowNotifications(false);
   }
 
-=======
-    setMobileMenu(false);
-    setShowNotifications(false);
-  }
-
-  function toggleSidebar() {
-    if (window.innerWidth <= 900) setMobileMenu((value) => !value);
-    else setCollapsed((value) => !value);
-  }
-
->>>>>>> 0e34c904cbe9ff8664774deb1b20eb0e1c9be49a
   const plan = closeGap(forecast.alert, forecast.chase);
   const cashAlert = forecast.alert
     ? `Cash buffer risk · ${fmtDate(forecast.alert.date)}`
     : "Cash forecast is above the safety buffer";
-<<<<<<< HEAD
   const activeNavigationPage = ["cashflow", "transactions"].includes(page) ? "dashboard" : page;
 
   return (
@@ -890,51 +796,6 @@ export default function App() {
               </button>
             ))}
           </nav>
-=======
-
-  return (
-    <div className={`app-shell ${collapsed ? "sidebar-collapsed" : ""}`}>
-      <aside className={`sidebar ${mobileMenu ? "mobile-open" : ""}`}>
-        <div className="brand">
-          <span className="brand-mark"><Icon name="cashflow" size={23} /></span>
-          <span className="brand-copy"><b>BizCash</b><small>FINANCIAL INTELLIGENCE</small></span>
-          <button className="sidebar-collapse" type="button" onClick={() => setCollapsed((value) => !value)} aria-label="Collapse sidebar">
-            <Icon name="collapse" size={17} />
-          </button>
-        </div>
-        <div className="nav-caption">WORKSPACE</div>
-        <nav className="side-nav" aria-label="Main navigation">
-          {NAV.map((item) => (
-            <button
-              className={`nav-item ${page === item.id ? "active" : ""}`}
-              key={item.id}
-              type="button"
-              title={collapsed ? item.label : undefined}
-              onClick={() => navigate(item.id)}
-              aria-current={page === item.id ? "page" : undefined}
-            >
-              <Icon name={item.icon} />
-              <span className="nav-copy"><b>{item.label}</b><small>{item.hint}</small></span>
-            </button>
-          ))}
-        </nav>
-        <div className="sidebar-bottom">
-          <div className="sidebar-tip"><span className="tip-icon"><Icon name="forecast" size={16} /></span><b>Plan with confidence</b><p>Your 30-day cash outlook is ready to explore.</p></div>
-          <div className="sidebar-foot"><span className="online-dot" />BizCash workspace</div>
-        </div>
-      </aside>
-
-      {mobileMenu && <button className="mobile-scrim" aria-label="Close navigation" onClick={() => setMobileMenu(false)} />}
-
-      <div className="workspace">
-        <header className="topbar">
-          <div className="topbar-left">
-            <button className="menu-toggle" type="button" onClick={toggleSidebar} aria-label={mobileMenu ? "Close menu" : "Toggle sidebar"}>
-              <Icon name={mobileMenu ? "collapse" : "menu"} />
-            </button>
-            <div className="page-heading"><span className="eyebrow">{navItem.label.toUpperCase()}</span><h1>{navItem.label}</h1></div>
-          </div>
->>>>>>> 0e34c904cbe9ff8664774deb1b20eb0e1c9be49a
           <div className="topbar-tools">
             <label className="search-box">
               <Icon name="search" size={17} />
@@ -943,12 +804,9 @@ export default function App() {
               <kbd>Ctrl K</kbd>
             </label>
             {page !== "settings" && <DateFilter value={range} onChange={setRange} />}
-<<<<<<< HEAD
             <button className="icon-button theme-toggle" type="button" onClick={() => setDarkMode((value) => !value)} aria-label={`Switch to ${darkMode ? "light" : "dark"} mode`} aria-pressed={darkMode} title={`Switch to ${darkMode ? "light" : "dark"} mode`}>
               <Icon name={darkMode ? "sun" : "moon"} />
             </button>
-=======
->>>>>>> 0e34c904cbe9ff8664774deb1b20eb0e1c9be49a
             <div className="notification-wrap">
               <button className={`icon-button ${showNotifications ? "selected" : ""}`} type="button" aria-label="Notifications" aria-expanded={showNotifications} onClick={() => setShowNotifications((value) => !value)}>
                 <Icon name="bell" />
@@ -972,7 +830,6 @@ export default function App() {
 
         <main className="main-content">
           <div className="content-heading">
-<<<<<<< HEAD
             <div>
               <h2>{page === "dashboard" ? "Good to see you" : navItem.label}</h2>
               <p>{subtitle}</p>
@@ -983,9 +840,6 @@ export default function App() {
                 </div>
               )}
             </div>
-=======
-            <div><h2>{page === "dashboard" ? "Good to see you" : navItem.label}</h2><p>{subtitle}</p></div>
->>>>>>> 0e34c904cbe9ff8664774deb1b20eb0e1c9be49a
             <div className="content-meta">
               {hasSampleData
                 ? <span className="data-badge sample"><i />Sample data</span>
@@ -1002,31 +856,20 @@ export default function App() {
 
           {page === "settings" ? (
             <Upload onImported={() => setRefreshKey((value) => value + 1)} />
-<<<<<<< HEAD
           ) : loading && !forecastConnected ? (
             <div className="loading-skeleton" aria-label="Loading cash flow dashboard">
               <div className="skeleton-kpis">{Array.from({ length: page === "dashboard" ? 4 : 3 }, (_, index) => <span className="skeleton-block" key={index} />)}</div>
               <span className="skeleton-block skeleton-banner" />
               <span className="skeleton-block skeleton-chart" />
             </div>
-=======
-          ) : loading && !forecast ? (
-            <div className="loading-state"><span className="loading-spinner" />Preparing your cash flow view…</div>
->>>>>>> 0e34c904cbe9ff8664774deb1b20eb0e1c9be49a
           ) : (
             <>
               {page === "dashboard" && (
                 <>
                   <Kpis overview={overview} forecast={forecast} summary={summary} rangeLabel={rangeLabel} dashboard />
-<<<<<<< HEAD
                   <div className={`forecast-banner ${forecast.alert ? "risk" : Number(forecast.min_p50) < (Number(forecast.buffer) || 50000) * 1.15 ? "watch" : "healthy"}`}>
                     <span className="banner-icon"><Icon name={forecast.alert ? "bell" : "forecast"} /></span>
                     <div><b>{forecast.alert ? "Cash flow needs attention" : Number(forecast.min_p50) < (Number(forecast.buffer) || 50000) * 1.15 ? "Cash outlook is worth watching" : "Your cash outlook is looking steady"}</b><p>{forecast.alert ? `Projected balance could fall below your safety buffer by ${fmtDate(forecast.alert.date)}. Estimated gap ${inr(forecast.alert.gap)}.${plan ? ` Collecting ${plan.picks.map((r) => r.invoice_id).join(", ")} (${inr(plan.total)}) ${plan.covers ? "would cover it" : "would help close it"}.` : ""}` : Number(forecast.min_p50) < (Number(forecast.buffer) || 50000) * 1.15 ? `The expected low point is getting close to your ${bufferText(forecast)} safety buffer. Review upcoming bills and collections.` : `No balance dip below the ${bufferText(forecast)} safety buffer is projected over the next 30 days.`}</p></div>
-=======
-                  <div className={`forecast-banner ${forecast.alert ? "risk" : "healthy"}`}>
-                    <span className="banner-icon"><Icon name={forecast.alert ? "bell" : "forecast"} /></span>
-                    <div><b>{forecast.alert ? "Cash flow needs attention" : "Your cash outlook is looking steady"}</b><p>{forecast.alert ? `Projected balance could fall below your safety buffer by ${fmtDate(forecast.alert.date)}. Estimated gap ${inr(forecast.alert.gap)}.${plan ? ` Collecting ${plan.picks.map((r) => r.invoice_id).join(", ")} (${inr(plan.total)}) ${plan.covers ? "would cover it" : "would help close it"}.` : ""}` : `No balance dip below the ${bufferText(forecast)} safety buffer is projected over the next 30 days.`}</p></div>
->>>>>>> 0e34c904cbe9ff8664774deb1b20eb0e1c9be49a
                     <button type="button" onClick={() => navigate("forecast")}>View forecast <span>→</span></button>
                   </div>
                   <div className="dashboard-grid">
